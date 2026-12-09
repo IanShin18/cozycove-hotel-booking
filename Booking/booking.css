@@ -1,0 +1,461 @@
+/* =====================================================
+   BOOKING, CHECKOUT AND CONFIRMATION PAGES
+   Uses the colors and fonts defined in styles.css
+   ===================================================== */
+
+/* ===== Steps ===== */
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0 0 4px;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  counter-increment: step;
+}
+
+.steps li::before {
+  display: grid;
+  width: 22px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  content: counter(step);
+  font-size: 11px;
+}
+
+.steps li.current {
+  color: var(--green-deep);
+  font-weight: 700;
+}
+
+.steps li.current::before {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff7e8;
+}
+
+/* ===== Layout ===== */
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 44px;
+}
+
+.booking-card {
+  margin-bottom: 44px;
+  padding: 28px 30px 30px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.booking-layout .booking-card {
+  margin-bottom: 0;
+}
+
+.booking-card.narrow {
+  max-width: 760px;
+}
+
+/* The room summary is on the left, the form is on the right */
+.booking-layout .stay-card {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.booking-layout #booking-form {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.stay-card {
+  position: sticky;
+  top: 20px;
+  padding: 22px 22px 18px;
+}
+
+.booking-card[hidden],
+.booking-layout[hidden] {
+  display: none;
+}
+
+.booking-card .card-copy {
+  margin-bottom: 20px;
+}
+
+.form-section-title {
+  margin: 0 0 16px;
+  color: var(--green-deep);
+  font: 600 22px/1.2 "Raleway", sans-serif;
+}
+
+.form-section-title:not(:first-child) {
+  margin-top: 8px;
+}
+
+/* ===== Fields ===== */
+
+.field {
+  margin-bottom: 20px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #2b251d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.field-input {
+  width: 100%;
+  height: 45px;
+  padding: 0 14px;
+  border: 1px solid #d8d5ca;
+  border-radius: 3px;
+  outline: 0;
+  color: #2b251d;
+  background: var(--card);
+  font-size: 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field-input:hover {
+  border-color: #b9b5a8;
+}
+
+.field-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgb(41 75 62 / 17%);
+}
+
+.field-input.invalid {
+  border-color: #b3402c;
+}
+
+.field-hint {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.field-hint:empty {
+  display: none;
+}
+
+.field-error {
+  margin: 6px 0 0;
+  color: #9b3b2a;
+  font-size: 12px;
+}
+
+.form-message {
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  border: 1px solid #efd3cb;
+  background: #fbf1ee;
+  color: #7d2f20;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.form-message[hidden],
+.field-error[hidden] {
+  display: none;
+}
+
+/* ===== Room list ===== */
+
+.chosen-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.chosen-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px;
+  border: 1px solid #e9e5d9;
+  background: #fff7e8;
+}
+
+.chosen-item img {
+  flex: none;
+  width: 88px;
+  height: 66px;
+  object-fit: cover;
+}
+
+.chosen-item strong {
+  display: block;
+  color: var(--green-deep);
+  font: 600 20px/1.2 "Raleway", sans-serif;
+}
+
+.chosen-item span {
+  color: var(--copper);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chosen-item p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ===== Summary rows ===== */
+
+.summary {
+  margin: 0 0 16px;
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.summary dt {
+  color: var(--muted);
+}
+
+.summary dd {
+  margin: 0;
+  text-align: right;
+  color: var(--green-deep);
+  font-weight: 700;
+}
+
+.summary .total dt {
+  color: #2b251d;
+  font-weight: 700;
+}
+
+.summary .total dd {
+  color: var(--copper);
+  font-size: 18px;
+}
+
+/* ===== Review blocks ===== */
+
+.review-block {
+  margin-bottom: 24px;
+}
+
+.review-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.edit-link {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  transition: color 160ms ease;
+}
+
+.edit-link:hover {
+  color: var(--copper);
+}
+
+.notice {
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: #fff7e8;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ===== Buttons ===== */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.booking-card .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+  padding: 0 22px;
+  text-decoration: none;
+}
+
+.button.primary {
+  background: var(--green);
+  color: #fff7e8;
+}
+
+.button.primary:hover {
+  background: var(--green-deep);
+}
+
+.button.ghost {
+  border-color: var(--line);
+  background: #fff;
+  color: #2b251d;
+}
+
+.button.ghost:hover {
+  background: #ffe6bc;
+}
+
+.button.discard {
+  border-color: #e3b9ae;
+  background: #fff;
+  color: #9b3b2a;
+}
+
+.button.discard:hover {
+  background: #fbefec;
+}
+
+.button:focus-visible,
+.nav-link:focus-visible,
+.edit-link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* ===== Tablet and mobile ===== */
+
+@media (max-width: 900px) {
+  .booking-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stay-card {
+    position: static;
+  }
+
+  .booking-layout .stay-card,
+  .booking-layout #booking-form {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .booking-card {
+    margin-bottom: 28px;
+    padding: 20px 18px 22px;
+  }
+
+  .booking-layout {
+    margin-bottom: 28px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .chosen-item img {
+    width: 64px;
+    height: 52px;
+  }
+
+  .chosen-item strong {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== Receipt popup ===== */
+
+.receipt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(16 28 23 / 62%);
+  overflow-y: auto;
+}
+
+.receipt-overlay[hidden] {
+  display: none;
+}
+
+.receipt-card {
+  width: 460px;
+  max-width: 100%;
+  padding: 28px 28px 26px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 35%);
+  animation: receiptIn 220ms ease;
+}
+
+.receipt-tag {
+  margin: 0;
+  color: var(--copper);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.receipt-title {
+  margin: 6px 0 16px;
+  color: var(--green-deep);
+  font: 300 30px/1.15 "Raleway", sans-serif;
+}
+
+.receipt-done {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+  border-radius: 2px;
+  text-decoration: none;
+}
+
+@keyframes receiptIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt-card { animation: none; }
+}

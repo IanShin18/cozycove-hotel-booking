@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CozyCove | Home</title>
+    <!-- font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- connect css -->
+    <link rel="stylesheet" href="Shared/site.css" />
+    <link rel="stylesheet" href="Landing/style.css" />
+    <link rel="stylesheet" href="Login/login.css" />
+  </head>
+  <body>
+    <!-- navigation bar -->
+    <nav>
+      <a class="logo" href="index.html">
+        <img src="images/img3.png" alt="CozyCove logo" />
+        <span class="cozy">Cozy</span><span class="cove">Cove</span>
+      </a>
+      <ul>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#footer">About Us</a></li>
+        <li><a href="Login/login.html" data-open-login>Log in</a></li>
+        <!-- shows after logging in -->
+        <li class="user-menu" id="userMenu" hidden>
+          <button
+            class="avatar-btn"
+            id="avatarBtn"
+            type="button"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="Account menu"
+          ></button>
+          <div class="user-dropdown" id="userDropdown" hidden>
+            <p class="user-name" id="userName"></p>
+            <button class="logout-btn" id="logoutBtn" type="button">
+              Log out
+            </button>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- top banner (hero) -->
+    <header class="hero">
+      <div class="bg-photo">
+        <img src="images/img2.jpg" alt="Hotel exterior at sunset" />
+        <img src="images/img6.jpg" alt="" />
+        <img src="images/img7.jpg" alt="" />
+        <img src="images/img8.jpg" alt="" />
+      </div>
+      <div class="overlay"></div>
+
+      <div class="hero-text">
+        <h1>Start Your Journey to Your Perfect Comfort Here.</h1>
+        <p>
+          If you are looking for a place that is comfortable and elegant, then
+          CozyCove is the place to go. CozyCove offers the best prices for
+          hotels, with 30 rooms ready for seemless reservation.
+        </p>
+        <a class="btn btn-light" href="Rooms/index.html">Book a room</a>
+        <p class="rating">
+          <span class="stars">★★★★★</span> Rated 4.6 out of 5 by 10,000+ guests
+        </p>
+      </div>
+    </header>
+
+    <!-- why book with us (icons above the line) -->
+    <section class="container">
+      <div class="perks">
+        <div class="perk">
+          <svg class="perk-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"
+            />
+            <circle cx="7.5" cy="7.5" r="1" />
+          </svg>
+          <div class="perk-text">
+            <h3>Best rate</h3>
+            <p>
+              Booking here is always the lowest price with up to 10% discount.
+            </p>
+          </div>
+        </div>
+        <div class="perk">
+          <svg class="perk-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4.5" />
+          </svg>
+          <div class="perk-text">
+            <h3>Free cancellation</h3>
+            <p>Cancel up to 48 hours before check-in.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <svg class="perk-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <path d="M2 10h20M6 15h4" />
+          </svg>
+          <div class="perk-text">
+            <h3>Pay at the hotel</h3>
+            <p>Reservation comes first, only pay when you arrive.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <svg class="perk-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M2 8.8a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"
+            />
+            <circle cx="12" cy="19.5" r="0.8" />
+          </svg>
+          <div class="perk-text">
+            <h3>Free Wi-Fi</h3>
+            <p>
+              Fast internet with up to 200mbps in every room at no extra cost.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- featured rooms (sand colored band, 3 cards, no scrolling) -->
+    <section id="rooms" class="band">
+      <div class="container">
+        <h2>Featured rooms</h2>
+
+        <div class="rooms">
+          <!-- room 1 -->
+          <figure class="room">
+            <img src="images/standard/image1.jpg" alt="Standard Room" />
+            <figcaption>
+              <h3>Standard Room</h3>
+              <p class="room-rating">
+                <span class="stars">★</span> 4.6 (210 reviews)
+              </p>
+              <p>Cozy room with a queen bed.</p>
+              <p>Up to 2 guests</p>
+              <div class="room-foot">
+                <p class="price">₱2,500 <span>per night</span></p>
+                <a class="btn btn-small" href="Rooms/index.html"
+                  >View room</a
+                >
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- room 2 -->
+          <figure class="room">
+            <img src="images/deluxe/image1.jpg" alt="Deluxe Room" />
+            <figcaption>
+              <h3>Deluxe Room</h3>
+              <p class="room-rating">
+                <span class="stars">★</span> 4.8 (340 reviews)
+              </p>
+              <p>Spacious room with a city view.</p>
+              <p>Up to 4 guests</p>
+              <div class="room-foot">
+                <p class="price">₱4,500 <span>per night</span></p>
+                <a class="btn btn-small" href="Rooms/index.html"
+                  >View room</a
+                >
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- room 3 -->
+          <figure class="room">
+            <img src="images/executive/image1.jpg" alt="Executive Suite" />
+            <figcaption>
+              <h3>Executive Suite</h3>
+              <p class="room-rating">
+                <span class="stars">★</span> 4.7 (180 reviews)
+              </p>
+              <p>A private sitting area and premium amenities.</p>
+              <p>Up to 4 guests</p>
+              <div class="room-foot">
+                <p class="price">₱8,500 <span>per night</span></p>
+                <a class="btn btn-small" href="Rooms/index.html"
+                  >View room</a
+                >
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- room 4 -->
+          <figure class="room">
+            <img src="images/accessible/image1.jpg" alt="Accessible Room" />
+            <figcaption>
+              <h3>Accessible Room</h3>
+              <p class="room-rating">
+                <span class="stars">★</span> 4.9 (60 reviews)
+              </p>
+              <p>Ground-floor room with a roll-in shower.</p>
+              <p>Up to 2 guests</p>
+              <div class="room-foot">
+                <p class="price">₱2,500 <span>per night</span></p>
+                <a class="btn btn-small" href="Rooms/index.html"
+                  >View room</a
+                >
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- last slot: view all -->
+          <a class="all-slot" href="Rooms/index.html">
+            <span class="arrow-circle">&rarr;</span>
+            <p>View all rooms</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- guest reviews (looks like a google review box) -->
+    <section id="reviews" class="container">
+      <h2>Reviews</h2>
+
+      <div class="review-box">
+        <!-- top of the box -->
+        <h3 class="biz-name">CozyCove</h3>
+        <p class="biz-address">Binitawan, Cebu City</p>
+        <p class="biz-rating">
+          <span class="big-number">4.8</span>
+          <span class="stars">★★★★★</span>
+          <span class="biz-count">1,200+ reviews</span>
+        </p>
+
+        <!-- review 1 -->
+        <div class="review">
+          <div class="avatar taupe">B</div>
+          <div class="review-body">
+            <p class="review-name">Brent</p>
+            <p class="review-meta">Stayed 4 nights</p>
+            <p class="stars">★★★★★</p>
+            <p>Very good ambience with very-friendly price.</p>
+          </div>
+        </div>
+
+        <!-- review 2 -->
+        <div class="review">
+          <div class="avatar brown">D</div>
+          <div class="review-body">
+            <p class="review-name">Dane</p>
+            <p class="review-meta">Stayed 7 nights</p>
+            <p class="stars">★★★★★</p>
+            <p>
+              The family suite can accomodate all of us with plenty of space
+              left! Wow!
+            </p>
+          </div>
+        </div>
+
+        <!-- review 3 -->
+        <div class="review">
+          <div class="avatar gold">C</div>
+          <div class="review-body">
+            <p class="review-name">Christian</p>
+            <p class="review-meta">Stayed 1 night</p>
+            <p class="stars">★★★★★</p>
+            <p>
+              Booking was quick and hassle-free! Superb customer service as
+              well!
+            </p>
+          </div>
+        </div>
+
+        <!-- review 4 -->
+        <div class="review">
+          <div class="avatar taupe">K</div>
+          <div class="review-body">
+            <p class="review-name">Korki</p>
+            <p class="review-meta">Stayed 2 nights</p>
+            <p class="stars">★★★★★</p>
+            <p>I started crying on how comfortable the room was.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- bottom bar (footer) -->
+    <footer id="footer">
+      <div class="footer-row">
+        <!-- about us -->
+        <div class="footer-about">
+          <h3>About us</h3>
+          <p>
+            CozyCove is a small hotel with comfortable rooms at honest prices.
+            Book in a minute, cancel for free up to 48 hours before check-in,
+            and pay when you arrive.
+          </p>
+        </div>
+
+        <!-- contact -->
+        <div>
+          <h3>Contact</h3>
+          <p>+63 924 243 1128</p>
+          <p>cozycove@gmail.com</p>
+          <p>Binitawan, Cebu City</p>
+        </div>
+
+        <!-- quick links -->
+        <div>
+          <h3>Quick links</h3>
+          <p><a href="https://www.github.com">Github</a></p>
+          <p><a href="https://www.facebook.com">Facebook</a></p>
+          <p><a href="https://www.instagram.com">Instagram</a></p>
+        </div>
+      </div>
+
+      <p class="copyright">&copy; 2026 CozyCove. All rights reserved.</p>
+    </footer>
+
+    <!-- to top button -->
+    <a id="top" href="#" aria-label="Back to top">&uarr;</a>
+    <!-- LOGIN / REGISTER MODAL -->
+    <div class="auth-modal" id="authModal" aria-hidden="true">
+      <div class="auth-backdrop" data-close></div>
+
+      <div
+        class="auth-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="loginTitle"
+      >
+        <button class="auth-close" type="button" aria-label="Close" data-close>
+          &times;
+        </button>
+
+        <!-- LOGIN VIEW -->
+        <section class="auth-view" id="loginView">
+          <h2 id="loginTitle">Welcome Back</h2>
+          <p class="auth-sub">Log in to continue to CozyCove.</p>
+
+          <form id="loginForm" novalidate>
+            <label class="auth-field">
+              <span>Username</span>
+              <input
+                type="text"
+                id="loginUser"
+                placeholder="Enter your username"
+                autocomplete="username"
+              />
+            </label>
+
+            <label class="auth-field">
+              <span>Password</span>
+              <div class="auth-pass">
+                <input
+                  type="password"
+                  id="loginPass"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                />
+                <button
+                  type="button"
+                  class="pass-toggle"
+                  data-toggle="loginPass"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </div>
+            </label>
+
+            <p class="auth-msg" id="loginMsg" role="alert"></p>
+            <button type="submit" class="btn auth-submit">Log In</button>
+          </form>
+
+          <p class="auth-switch">
+            Don't have an account?
+            <button type="button" class="link-btn" data-switch="register">
+              Register here</button
+            >.
+          </p>
+        </section>
+
+        <!-- REGISTER VIEW -->
+        <section class="auth-view" id="registerView" hidden>
+          <h2 id="registerTitle">Create an Account</h2>
+          <p class="auth-sub">Set up a demo account to explore our rooms.</p>
+
+          <form id="registerForm" novalidate>
+            <label class="auth-field">
+              <span>Username</span>
+              <input
+                type="text"
+                id="regUser"
+                placeholder="Choose a username"
+                autocomplete="username"
+              />
+            </label>
+
+            <label class="auth-field">
+              <span>Password</span>
+              <div class="auth-pass">
+                <input
+                  type="password"
+                  id="regPass"
+                  placeholder="Choose a password"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  class="pass-toggle"
+                  data-toggle="regPass"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </div>
+            </label>
+
+            <label class="auth-field">
+              <span>Confirm Password</span>
+              <div class="auth-pass">
+                <input
+                  type="password"
+                  id="regConfirm"
+                  placeholder="Re-enter your password"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  class="pass-toggle"
+                  data-toggle="regConfirm"
+                  aria-label="Show password"
+                >
+                  Show
+                </button>
+              </div>
+            </label>
+
+            <p class="auth-msg" id="registerMsg" role="alert"></p>
+            <button type="submit" class="btn auth-submit">Register</button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account?
+            <button type="button" class="link-btn" data-switch="login">
+              Log in here</button
+            >.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <script src="Shared/nav-highlight.js"></script>
+    <script src="Login/login.js"></script>
+  </body>
+</html>

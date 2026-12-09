@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rooms | CozyCove</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="../RoomDetails/pickroom.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../Login/login.css" />
+    <link rel="stylesheet" href="../Shared/site.css" />
+  </head>
+  <body>
+    <div class="page">
+      <!-- navigation bar -->
+    <nav>
+      <a class="logo" href="../index.html">
+        <img src="../images/img3.png" alt="CozyCove logo" />
+        <span class="cozy">Cozy</span><span class="cove">Cove</span>
+      </a>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a class="active" aria-current="page" href="../Rooms/index.html">Rooms</a></li>
+        <li><a href="../MyBookings/ViewMy.html">My bookings</a></li>
+        <li><a href="#footer">About Us</a></li>
+        <li><a href="../Login/login.html" data-open-login>Log in</a></li>
+        <!-- shows after logging in -->
+        <li class="user-menu" id="userMenu" hidden>
+          <button class="avatar-btn" id="avatarBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"></button>
+          <div class="user-dropdown" id="userDropdown" hidden>
+            <p class="user-name" id="userName"></p>
+            <button class="logout-btn" id="logoutBtn" type="button">Log out</button>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+      <main class="shell" id="rooms">
+        <!-- intro -->
+        <section class="intro" aria-labelledby="room-heading">
+          <h1 id="room-heading" class="heading">Find your kind of room.</h1>
+          <p class="intro-copy">Standard rooms, Deluxe rooms, Executive Suites and one Accessible Room. Press View details to see more.</p>
+        </section>
+
+        <section aria-label="Search rooms">
+          <!-- filter by room type -->
+          <div class="filters" id="type-filters">
+            <button class="filter-btn is-active" type="button" data-type="all">All</button>
+            <button class="filter-btn" type="button" data-type="standard">Standard</button>
+            <button class="filter-btn" type="button" data-type="deluxe">Deluxe</button>
+            <button class="filter-btn" type="button" data-type="executive">Executive Suite</button>
+            <button class="filter-btn" type="button" data-type="accessible">Accessible</button>
+          </div>
+
+          <!-- search box -->
+          <div class="controls">
+            <div class="search-wrap">
+              <label class="search-label" for="room-search">Search rooms</label>
+              <div class="search-box">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input id="room-search" class="search-input" type="search" placeholder="Try “king” or “204”" autocomplete="off" />
+              </div>
+            </div>
+            <p class="room-count" id="room-count" aria-live="polite">30 rooms</p>
+          </div>
+
+          <!-- room cards are added here by script.js -->
+          <div class="room-grid" id="room-grid" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <!-- bottom bar (footer) -->
+    <footer id="footer">
+      <div class="footer-row">
+        <!-- about us -->
+        <div class="footer-about">
+          <h3>About us</h3>
+          <p>
+            CozyCove is a small hotel with comfortable rooms at honest prices.
+            Book in a minute, cancel for free up to 48 hours before check-in,
+            and pay when you arrive.
+          </p>
+        </div>
+
+        <!-- contact -->
+        <div>
+          <h3>Contact</h3>
+          <p>+63 924 243 1128</p>
+          <p>cozycove@gmail.com</p>
+          <p>Binitawan, Cebu City</p>
+        </div>
+
+        <!-- quick links -->
+        <div>
+          <h3>Quick links</h3>
+          <p><a href="https://www.github.com">Github</a></p>
+          <p><a href="https://www.facebook.com">Facebook</a></p>
+          <p><a href="https://www.instagram.com">Instagram</a></p>
+        </div>
+      </div>
+
+      <p class="copyright">&copy; 2026 CozyCove. All rights reserved.</p>
+    </footer>
+
+    <!-- to top button -->
+    <a id="top" href="#" aria-label="Back to top">&uarr;</a>
+    </div>
+
+    <!-- room details pop-up -->
+    <div id="detailsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="detailName">
+      <div class="modal-content">
+        <button id="closeDetails" class="close" type="button" aria-label="Close">&times;</button>
+        <img id="detailImage" src="" alt="Room image" />
+        <div class="modal-body">
+          <div class="modal-meta">
+            <span class="modal-eyebrow" id="detailType"></span>
+            <button id="confirmPick" type="button">Book room</button>
+          </div>
+          <div class="modal-heading">
+            <h3 id="detailName"></h3>
+            <p id="detailPrice" class="modal-price"></p>
+          </div>
+          <p id="detailDescription" class="modal-desc"></p>
+          <dl class="detail-grid" id="detailFacts"></dl>
+          <div class="modal-section-title">Amenities</div>
+          <div id="detailAmenities" class="amenity-list"></div>
+          <p class="detail-note">Free cancellation up to 48 hours before check-in. Pay when you arrive.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="../Shared/rooms-data.js"></script>
+    <script src="script.js"></script>
+    <script src="../RoomDetails/pickroom.js"></script>
+  <!-- LOGIN / REGISTER MODAL -->
+<div class="auth-modal" id="authModal" aria-hidden="true">
+  <div class="auth-backdrop" data-close></div>
+
+  <div
+    class="auth-card"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="loginTitle"
+  >
+    <button class="auth-close" type="button" aria-label="Close" data-close>
+      &times;
+    </button>
+
+    <!-- LOGIN VIEW -->
+    <section class="auth-view" id="loginView">
+      <h2 id="loginTitle">Welcome Back</h2>
+      <p class="auth-sub">Log in to continue to CozyCove.</p>
+
+      <form id="loginForm" novalidate>
+        <label class="auth-field">
+          <span>Username</span>
+          <input
+            type="text"
+            id="loginUser"
+            placeholder="Enter your username"
+            autocomplete="username"
+          />
+        </label>
+
+        <label class="auth-field">
+          <span>Password</span>
+          <div class="auth-pass">
+            <input
+              type="password"
+              id="loginPass"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="pass-toggle"
+              data-toggle="loginPass"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+          </div>
+        </label>
+
+        <p class="auth-msg" id="loginMsg" role="alert"></p>
+        <button type="submit" class="btn auth-submit">Log In</button>
+      </form>
+
+      <p class="auth-switch">
+        Don't have an account?
+        <button type="button" class="link-btn" data-switch="register">
+          Register here</button
+        >.
+      </p>
+    </section>
+
+    <!-- REGISTER VIEW -->
+    <section class="auth-view" id="registerView" hidden>
+      <h2 id="registerTitle">Create an Account</h2>
+      <p class="auth-sub">Set up a demo account to explore our rooms.</p>
+
+      <form id="registerForm" novalidate>
+        <label class="auth-field">
+          <span>Username</span>
+          <input
+            type="text"
+            id="regUser"
+            placeholder="Choose a username"
+            autocomplete="username"
+          />
+        </label>
+
+        <label class="auth-field">
+          <span>Password</span>
+          <div class="auth-pass">
+            <input
+              type="password"
+              id="regPass"
+              placeholder="Choose a password"
+              autocomplete="new-password"
+            />
+            <button
+              type="button"
+              class="pass-toggle"
+              data-toggle="regPass"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+          </div>
+        </label>
+
+        <label class="auth-field">
+          <span>Confirm Password</span>
+          <div class="auth-pass">
+            <input
+              type="password"
+              id="regConfirm"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+            />
+            <button
+              type="button"
+              class="pass-toggle"
+              data-toggle="regConfirm"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+          </div>
+        </label>
+
+        <p class="auth-msg" id="registerMsg" role="alert"></p>
+        <button type="submit" class="btn auth-submit">Register</button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        <button type="button" class="link-btn" data-switch="login">
+          Log in here</button
+        >.
+      </p>
+    </section>
+  </div>
+</div>
+
+
+    <script src="../Shared/nav-highlight.js"></script>
+    <script src="../Login/login.js"></script>
+  </body>
+</html>

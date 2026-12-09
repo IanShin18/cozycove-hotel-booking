@@ -1,0 +1,406 @@
+/* top banner */
+.hero {
+  position: relative; /* photo and overlay sit inside */
+  display: flex; /* center the text */
+  align-items: center; /* center up and down */
+  min-height: 580px; /* banner height */
+  padding: 40px 24px; /* space inside */
+  color: #ffe6bc; /* light text */
+}
+
+/* photo fills the whole banner */
+.bg-photo {
+  position: absolute; /* sits behind the text */
+  top: 0; /* start at the top */
+  left: 0; /* start at the left */
+  width: 100%; /* full width */
+  height: 100%; /* full height */
+  background-color: #8e806a; /* shows if no photo yet */
+}
+
+.bg-photo img {
+  position: absolute; /* the photos sit on top of each other */
+  top: 0; /* start at the top */
+  left: 0; /* start at the left */
+  width: 100%; /* fill the box */
+  height: 100%; /* fill the box */
+  object-fit: cover; /* crop, do not stretch */
+  opacity: 0; /* hidden until it is its turn */
+  animation: slideshow 24s infinite; /* switch photos, over and over */
+}
+
+/* each photo starts 6 seconds after the one before */
+.bg-photo img:nth-child(1) { animation-delay: -1s; }
+.bg-photo img:nth-child(2) { animation-delay: 5s; }
+.bg-photo img:nth-child(3) { animation-delay: 11s; }
+.bg-photo img:nth-child(4) { animation-delay: 17s; }
+
+/* fade in, stay, fade out */
+@keyframes slideshow {
+  0% { opacity: 0; }
+  4% { opacity: 1; }
+  25% { opacity: 1; }
+  29% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* no switching for people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+  .bg-photo img { animation: none; }
+  .bg-photo img:nth-child(1) { opacity: 1; }
+}
+
+/* dark layer on top of the photo so text is readable */
+.overlay {
+  position: absolute; /* covers the photo */
+  top: 0; /* start at the top */
+  left: 0; /* start at the left */
+  width: 100%; /* full width */
+  height: 100%; /* full height */
+  background-color: rgba(43, 37, 29, 0.6); /* see-through dark brown */
+}
+
+/* text inside the banner */
+.hero-text {
+  position: relative; /* so it stays above the photo */
+  z-index: 2; /* above the overlay */
+  width: 100%; /* use the space */
+  max-width: 1052px; /* same width as the sections */
+  margin: 0 auto; /* center box */
+  animation: fadeUp 1s ease; /* fade in when page opens */
+}
+
+/* the fade in animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0; /* start invisible */
+    transform: translateY(20px); /* start a little lower */
+  }
+  to {
+    opacity: 1; /* end visible */
+    transform: translateY(0); /* end in place */
+  }
+}
+
+/* main heading */
+.hero h1 {
+  max-width: 720px; /* keep lines short */
+  margin: 0 0 16px; /* space below */
+  font-size: 60px; /* big text */
+  font-weight: 300; /* thin text */
+  line-height: 1.15; /* tight lines */
+}
+
+/* text under the heading */
+.hero-text p {
+  max-width: 660px; /* keep lines short */
+  margin: 0 0 14px; /* space below */
+  font-size: 21px; /* a bit bigger */
+}
+
+/* rating text under the button */
+.hero-text .rating {
+  margin: 18px 0 0; /* space above */
+  font-size: 18px; /* a bit bigger */
+  color: #e4cda7; /* sand */
+}
+
+/* stars */
+.stars {
+  color: #ffb01f; /* gold */
+  letter-spacing: 2px; /* gap between stars */
+}
+
+/* stars on the dark banner */
+.rating .stars {
+  color: #ffe6bc; /* light so it shows */
+}
+
+/* section box */
+.container {
+  max-width: 1100px; /* limit width */
+  margin: 0 auto; /* center box */
+  padding: 40px 24px 10px; /* inner space */
+}
+
+/* sub heading */
+h2 {
+  margin: 0 0 16px; /* space below */
+  font-weight: 300; /* thin text */
+  font-size: 30px; /* big text */
+  font-weight: 50; /*wieght*/
+}
+
+/* three small boxes in a row */
+.perks {
+  display: flex; /* side by side */
+  flex-wrap: wrap; /* next row when full */
+  gap: 16px; /* space between */
+}
+
+/* each small box */
+.perk {
+  flex: 1; /* share the width equally */
+  min-width: 200px; /* do not get too small */
+}
+
+/* icon above the line */
+.perk-icon {
+  display: block; /* own line */
+  width: 40px; /* icon size */
+  height: 40px; /* icon size */
+  margin-bottom: 12px; /* space between icon and line */
+  fill: none; /* outline only */
+  stroke: #5e5342; /* dark taupe */
+  stroke-width: 1.6; /* line thickness */
+  stroke-linecap: round; /* round ends */
+  stroke-linejoin: round; /* round corners */
+}
+
+/* text under the line */
+.perk-text {
+  padding: 10px 0 0; /* space above */
+  border-top: 2px solid #8e806a; /* line on top */
+}
+
+/* the three room cards (no scrolling) */
+.rooms {
+  display: flex; /* side by side */
+  flex-wrap: wrap; /* next row on small screens */
+  gap: 20px; /* space between */
+  padding: 14px 0 10px; /* room so the zoom is not cut off */
+}
+
+/* last slot: view all rooms (round arrow button) */
+.all-slot {
+  display: flex; /* stack the arrow and text */
+  flex-direction: column; /* one under the other */
+  align-items: center; /* center left and right */
+  justify-content: center; /* center up and down */
+  width: 90px; /* slot width */
+  flex-shrink: 0; /* do not squeeze */
+  color: #2b251d; /* dark brown */
+  font-size: 14px; /* small text */
+  font-weight: bold; /* thick text */
+  text-align: center; /* center text */
+  text-decoration: none; /* no underline */
+}
+
+.all-slot p {
+  margin: 10px 0 0; /* space above */
+}
+
+/* round arrow button */
+.arrow-circle {
+  display: flex; /* center the arrow */
+  align-items: center; /* center up and down */
+  justify-content: center; /* center left and right */
+  width: 52px; /* circle size */
+  height: 52px; /* circle size */
+  color: #ffe6bc; /* light arrow */
+  font-size: 24px; /* arrow size */
+  background-color: #5e5342; /* dark taupe */
+  border-radius: 50%; /* makes it a circle */
+  transition: background-color 0.5s; /* smooth change */
+}
+
+/* hover state */
+.all-slot:hover .arrow-circle {
+  background-color: #2b251d; /* darker */
+}
+
+/* sand colored band behind the featured rooms */
+.band {
+  margin-top: 40px; /* space above */
+  padding-bottom: 30px; /* space below */
+  background-color: #e4cda7; /* sand */
+}
+
+/* each room card */
+.room {
+  box-sizing: border-box; /* padding stays inside */
+  flex: 1; /* share the width equally */
+  min-width: 190px; /* do not get too small */
+  margin: 0; /* no outer gap */
+  background-color: #ffffff; /* white card */
+  border-radius: 14px; /* round corners */
+  overflow: hidden; /* photo follows the corners */
+  transition: transform 0.3s; /* smooth zoom */
+}
+
+/* hover state (same as the cat gallery) */
+.room:hover {
+  transform: scale(1.04); /* zoom in */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25); /* bigger shadow */
+}
+
+/* gray box until you add a real photo */
+.placeholder {
+  display: flex; /* center the label */
+  align-items: center; /* center up and down */
+  justify-content: center; /* center left and right */
+  height: 170px; /* photo height */
+  color: #2b251d; /* dark text */
+  font-size: 14px; /* small text */
+  background-color: #c3b091; /* tan */
+}
+
+/* real photo (use this when you add images) */
+.room img {
+  display: block; /* remove tiny gap */
+  width: 100%; /* fill card */
+  height: 170px; /* same height as the box */
+  object-fit: cover; /* crop, do not stretch */
+}
+
+/* room text */
+.room figcaption {
+  padding: 16px; /* space inside */
+}
+
+.room h3 {
+  margin: 0 0 4px; /* small gap */
+  font-size: 19px; /* title size */
+}
+
+.room p {
+  margin: 4px 0; /* small gap */
+  font-size: 15px; /* small text */
+}
+
+/* rating under the room name */
+.room .room-rating {
+  font-weight: bold; /* thick text */
+}
+
+/* price and button side by side */
+.room-foot {
+  display: flex; /* side by side */
+  justify-content: space-between; /* price left, button right */
+  align-items: center; /* line up vertically */
+  flex-wrap: wrap; /* next row if tight */
+  gap: 8px; /* space between */
+  margin-top: 12px; /* space above */
+}
+
+/* price */
+.room .price {
+  margin: 0; /* no gap */
+  font-weight: bold; /* thick text */
+  font-size: 18px; /* a bit bigger */
+}
+
+.room .price span {
+  font-weight: normal; /* thin text */
+  font-size: 12px; /* small text */
+}
+
+/* review box (looks like a google review box) */
+.review-box {
+  padding: 24px; /* inner space */
+  background-color: #ffffff; /* white box */
+  border: 1px solid #e4cda7; /* sand border */
+  border-radius: 12px; /* round corners */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); /* light shadow */
+}
+
+/* name and address at the top */
+.biz-name {
+  margin: 0; /* no gap */
+  font-size: 22px; /* big text */
+}
+
+.biz-address {
+  margin: 2px 0 10px; /* small gap */
+  font-size: 13px; /* small text */
+  color: #5e5342; /* dark taupe */
+}
+
+/* big number, stars and count on one line */
+.biz-rating {
+  display: flex; /* side by side */
+  align-items: center; /* line up vertically */
+  gap: 10px; /* space between */
+  margin: 0 0 16px; /* space below */
+}
+
+.big-number {
+  font-size: 40px; /* very big number */
+  font-weight: 300; /* thin text */
+}
+
+.biz-count {
+  font-size: 14px; /* small text */
+  color: #5e5342; /* dark taupe */
+}
+
+/* each review */
+.review {
+  display: flex; /* circle left, text right */
+  gap: 14px; /* space between */
+  padding: 16px 0; /* space above and below */
+  border-top: 1px solid #e4cda7; /* line between reviews */
+}
+
+/* round letter circle */
+.avatar {
+  display: flex; /* center the letter */
+  align-items: center; /* center up and down */
+  justify-content: center; /* center left and right */
+  width: 40px; /* circle size */
+  height: 40px; /* circle size */
+  flex-shrink: 0; /* do not squeeze */
+  color: #ffffff; /* white letter */
+  font-weight: bold; /* thick text */
+  border-radius: 50%; /* makes it a circle */
+}
+
+/* circle colors */
+.taupe {
+  background-color: #8e806a; /* taupe */
+}
+
+.brown {
+  background-color: #5e5342; /* dark taupe */
+}
+
+.gold {
+  background-color: #b07a12; /* gold */
+}
+
+/* review text side */
+.review-body {
+  flex: 1; /* take the rest of the width */
+}
+
+.review-body p {
+  margin: 2px 0; /* small gap */
+}
+
+/* guest name */
+.review-name {
+  font-weight: bold; /* thick text */
+}
+
+/* stayed 2 nights */
+.review-meta {
+  font-size: 13px; /* small text */
+  color: #5e5342; /* dark taupe */
+}
+
+.review-body .stars {
+  font-size: 14px; /* smaller stars */
+}
+
+/* small screens */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 34px; /* smaller title */
+  }
+}
+/* bigger button in the banner */
+.hero-text .btn {
+  margin: 22px 0 0; /* space above */
+  padding: 18px 44px; /* button size */
+  font-size: 18px; /* bigger text */
+}

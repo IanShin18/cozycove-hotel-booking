@@ -1,0 +1,509 @@
+
+:root {
+  color-scheme: light;
+  font-family: "Raleway", sans-serif;
+  color: #2b251d;
+  background: #f0e2c8;
+
+  --green: #5e5342;
+  --green-deep: #2b251d;
+  --copper: #8a7457;
+  --line: #e4cda7;
+  --muted: #6b6256;
+  --paper: #f0e2c8;
+  --card: #ffffff;
+}
+
+/* ===== Global Styles ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* ===== Page Layout ===== */
+
+.page {
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+.shell {
+  width: min(1160px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+/* ===== Header & Navigation ===== */
+
+.topbar {
+  color: #fff7e8;
+  background: var(--green-deep);
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  border-bottom: 1px solid rgb(255 255 255 / 20%);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+}
+
+.wordmark-mark {
+  display: grid;
+  width: 31px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 57%);
+  font: 600 18px "Raleway", sans-serif;
+}
+
+.nav-link {
+  color: rgb(250 248 240 / 82%);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: #fff;
+}
+
+/* ===== Introduction ===== */
+
+.intro {
+  padding-block: 53px 34px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--copper);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.heading {
+  margin: 15px 0 9px;
+  color: var(--green-deep);
+  font: 300 clamp(43px, 5vw, 62px)/1.04 "Raleway", sans-serif;
+}
+
+.intro-copy {
+  max-width: 550px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ===== Search & Controls ===== */
+
+.controls {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 19px 17px;
+  border-top: 1px solid var(--line);
+}
+
+.search-wrap {
+  width: min(430px, 100%);
+}
+
+.search-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #2b251d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box svg {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  width: 17px;
+  height: 17px;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 45px;
+  padding: 0 14px 0 43px;
+  border: 1px solid #d8d5ca;
+  border-radius: 3px;
+  outline: 0;
+  color: #2b251d;
+  background: var(--card);
+  font-size: 14px;
+}
+
+.search-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgb(41 75 62 / 17%);
+}
+
+.room-count {
+  padding-bottom: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ===== Room Grid & Cards ===== */
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  padding-bottom: 44px;
+}
+
+.room-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.image-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.78;
+  background: #ffe6bc;
+}
+
+.room-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms ease;
+}
+
+.room-card:hover .room-image {
+  transform: scale(1.035);
+}
+
+.room-number {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  width: 36px;
+  aspect-ratio: 1;
+  place-items: center;
+  color: #fff7e8;
+  background: var(--green-deep);
+  font: 600 14px "Raleway", sans-serif;
+}
+
+.room-card-body {
+  padding: 20px 22px 22px;
+}
+
+.card-label {
+  margin-bottom: 5px;
+  color: var(--copper);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.card-title {
+  margin: 0;
+  color: var(--green-deep);
+  font: 600 28px/1.25 "Raleway", sans-serif;
+}
+
+.card-copy {
+  max-width: 470px;
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ===== Empty State ===== */
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 42px 20px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 7px 0 0;
+  font-size: 13px;
+}
+
+/* ===== Actions & Buttons ===== */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.actions-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.button {
+  min-height: 42px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+/* ===== Footer ===== */
+
+.footer {
+  padding-block: 17px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+/* ===== Responsive Design ===== */
+
+@media (max-width: 700px) {
+  .shell {
+    width: min(calc(100% - 36px), 500px);
+  }
+
+  .masthead {
+    min-height: 62px;
+  }
+
+  .intro {
+    padding-block: 40px 27px;
+  }
+
+  .heading {
+    font-size: 45px;
+  }
+
+  .controls,
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .controls {
+    gap: 6px;
+  }
+
+  .search-wrap {
+    width: 100%;
+  }
+
+  .room-count {
+    padding-bottom: 2px;
+  }
+
+  .room-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-bottom: 28px;
+  }
+
+  .room-card-body {
+    padding: 17px 18px 19px;
+  }
+
+  .card-title {
+    font-size: 25px;
+  }
+
+  .actions {
+    gap: 14px;
+  }
+
+  .button {
+    min-height: 45px;
+    padding-inline: 9px;
+    font-size: 11px;
+  }
+}
+
+/* ===== Accessibility ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* room type filter buttons */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  color: #5e5342;
+  font-weight: 600;
+  background-color: transparent;
+  border: 2px solid #5e5342;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.is-active {
+  color: #ffe6bc;
+  background-color: #5e5342;
+}
+
+/* price and button at the bottom of a room card */
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.card-price {
+  margin: 0;
+  font-weight: 700;
+}
+
+.card-price span {
+  font-weight: 400;
+  font-size: 13px;
+}
+
+/* ===== rooms page: 5 small cards in each row ===== */
+.shell {
+  width: min(1320px, calc(100% - 40px)); /* wider page */
+}
+
+.heading {
+  font: 300 clamp(40px, 4.5vw, 56px)/1.1 "Raleway", sans-serif; /* same font as the landing page */
+}
+
+.room-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr)); /* 5 in each row */
+  gap: 16px; /* space between cards */
+}
+
+/* card (zooms on hover like the featured rooms) */
+.room-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.room-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+.image-wrap {
+  aspect-ratio: 4 / 3;
+}
+
+/* room number: top left, black text, no background */
+.room-number {
+  top: 10px;
+  left: 12px;
+  right: auto;
+  bottom: auto;
+  display: block;
+  width: auto;
+  aspect-ratio: auto;
+  color: #000000;
+  background: none;
+  font: 700 15px "Raleway", sans-serif;
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+}
+
+.room-card-body {
+  padding: 14px 14px 16px;
+}
+
+.card-title {
+  font: 600 17px/1.3 "Raleway", sans-serif;
+}
+
+.card-copy {
+  margin-top: 4px;
+}
+
+.card-foot {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* fewer cards in each row on smaller screens */
+@media (max-width: 1100px) {
+  .room-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .room-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

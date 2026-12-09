@@ -1,0 +1,360 @@
+/* CozyCove shared styles: page base, navigation bar, buttons, footer.
+   Every page links this file. */
+/* whole page */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0; /* remove default gap */
+  font-family: "Raleway", sans-serif; /* font */
+  color: #2b251d; /* dark brown text */
+  background-color: #fff7e8; /* page color */
+}
+
+/* navigation bar */
+nav {
+  position: sticky; /* stays on top when scrolling */
+  top: 0; /* stick to the top */
+  z-index: 10; /* stay above other things */
+  display: flex; /* logo and links side by side */
+  justify-content: space-between; /* logo left, links right */
+  align-items: center; /* line up vertically */
+  flex-wrap: wrap; /* wrap on small screens */
+  padding: 5px 20px; /* space inside */
+  background-color: rgba(255, 247, 232, 0.8); /* see-through cream */
+  backdrop-filter: blur(15px); /* blur what is behind */
+  -webkit-backdrop-filter: blur(10px); /* blur for Safari */
+  border-bottom: 1px solid #f7ecd9; /* thin line */
+}
+
+/* scroll animation*/
+#rooms, #reviews, #footer { scroll-margin-top: 80px;}
+
+/* logo: picture on the left, name on the right */
+.logo {
+  display: flex; /* picture and name side by side */
+  align-items: center; /* line up vertically */
+  gap: 8px; /* space between picture and name */
+  font-size: 22px; /* big text */
+  font-weight: 600; /* thick text */
+  letter-spacing: 1px; /* space between letters */
+  text-decoration: none; /* no underline */
+}
+
+/* logo picture */
+/* The <a> tag acts as the container forcing everything together on the left */
+a.logo {
+  display: inline-flex;
+  align-items: center;       /* Centers the image and text vertically */
+  justify-content: flex-start; /* Forces everything to the left side */
+  text-decoration: none;     /* Removes standard link underlines */
+  gap: 0;                    /* Forces zero space between image and text parts */
+}
+
+
+/* logo picture */
+a.logo img {
+  display: block; /* remove tiny gap */
+  height: 36px; /* ideal nav logo size */
+  width: auto; /* keeps the shape, no stretching */
+  margin: 0; /* no outer gap */
+  padding: 0; /* no inner gap */
+}
+
+/* Base styles for both text parts */
+.logo-text {
+  margin: 0;
+  padding: 0;
+}
+
+/* "Cozy" in gold */
+.cozy {
+  color: #b07a12;
+}
+
+/* "Cove" in dark taupe */
+.cove {
+  color: #5e5342;
+}
+
+
+
+/* nav list */
+nav ul {
+  display: flex; /* side by side */
+  list-style: none; /* no bullets */
+  margin: 0; /* no outer gap */
+  padding: 0; /* no inner gap */
+}
+
+/* nav links */
+nav ul a {
+  display: block; /* whole area clickable */
+  padding: 12px 18px; /* button size */
+  color: #2b251d; /* dark brown */
+  text-decoration: none; /* no underline */
+  transition: background-color 0.5s; /* smooth change */
+}
+
+/* hover state */
+nav ul a:hover {
+  text-decoration: underline; /* underline */
+  text-underline-offset: 3px; /* gap under the word */
+  color: #837253; /* dark taupe */
+}
+
+/* main button */
+.btn {
+  display: inline-block; /* can have padding */
+  margin: 14px 0; /* space around */
+  padding: 14px 32px; /* button size */
+  background-color: #5e5342; /* dark taupe */
+  color: #ffe6bc; /* light text */
+  font-weight: bold; /* thick text */
+  text-decoration: none; /* no underline */
+  border-radius: 8px; /* round corners */
+  transition: background-color 0.5s; /* smooth change */
+}
+
+/* button hover */
+.btn:hover {
+  background-color: #2b251d; /* darker */
+}
+
+/* light button (on the photo) */
+.btn-light {
+  background-color: #ffe6bc; /* cream */
+  color: #2b251d; /* dark text */
+}
+
+.btn-light:hover {
+  background-color: #ffffff; /* white */
+}
+
+/* small button */
+.btn-small {
+  margin: 0; /* no gap */
+  padding: 9px 18px; /* smaller size */
+  font-size: 14px; /* small text */
+}
+
+/* bottom bar (footer) */
+#footer {
+  margin-top: 50px; /* space above */
+  padding: 36px 24px 20px; /* inner space */
+  font-size: 14px; /* small text */
+  color: #e4cda7; /* sand text */
+  background-color: #2b251d; /* dark brown */
+}
+
+/* columns in the footer */
+.footer-row {
+  display: flex; /* side by side */
+  flex-wrap: wrap; /* next row when full */
+  justify-content: space-between; /* spread out */
+  gap: 30px; /* space between */
+  max-width: 1052px; /* same width as the sections */
+  margin: 0 auto; /* center box */
+}
+
+/* the about us column is wider */
+.footer-about {
+  max-width: 340px; /* keep lines short */
+}
+
+/* footer titles */
+#footer h3 {
+  margin: 0 0 10px; /* space below */
+  font-size: 15px; /* small title */
+  color: #ffe6bc; /* light text */
+}
+
+#footer p {
+  margin: 4px 0; /* small gap */
+  line-height: 1.6; /* space between lines */
+}
+
+/* footer links */
+#footer a {
+  color: #e4cda7; /* sand text */
+  text-decoration: none; /* no underline */
+}
+
+#footer a:hover {
+  color: #ffffff; /* white */
+  text-decoration: underline; /* underline */
+}
+
+/* copyright line at the very bottom */
+#footer .copyright {
+  max-width: 1052px; /* same width as the sections */
+  margin: 28px auto 0; /* space above, center box */
+  padding-top: 16px; /* space above the text */
+  text-align: center; /* center text */
+  font-size: 13px; /* smaller text */
+  border-top: 1px solid #5e5342; /* thin line */
+}
+
+/* to top button */
+#top {
+  display: none;
+  position: fixed; /* stays on the screen when scrolling */
+  bottom: 20px; /* 20px from the bottom */
+  right: 20px; /* 20px from the right */
+  z-index: 99; /* stays on top of other things */
+  display: flex; /* center the arrow */
+  align-items: center; /* center up and down */
+  justify-content: center; /* center left and right */
+  width: 44px; /* circle size */
+  height: 44px; /* circle size */
+  color: #ffe6bc; /* light arrow */
+  font-size: 20px; /* arrow size */
+  text-decoration: none; /* no underline */
+  background-color: #5e5342; /* dark taupe */
+  border-radius: 50%; /* makes it a circle */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); /* light shadow */
+  transition: background-color 0.5s; /* smooth change */
+  opacity: 0; /* hidden at the top */
+  pointer-events: none; /* can't be clicked while hidden */
+  animation: showTop linear both; /* fades in as you scroll */
+  animation-timeline: scroll(); /* tied to the page scroll */
+  animation-range: 0 300px; /* done after 300px */
+}
+
+#top:hover {
+  background-color: #2b251d; /* darker */
+}
+
+
+@keyframes showTop {
+  to {
+    opacity: 1; /* fully visible */
+    pointer-events: auto; /* clickable again */
+  }
+}
+
+/* the hidden attribute always hides the element */
+[hidden] {
+  display: none !important;
+}
+
+/* buttons and inputs use the page font */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* ===== header: link of the page you are on ===== */
+/* the header has no gap, so the links reach the bottom line */
+nav {
+  align-items: stretch; /* links as tall as the header */
+  padding: 0 20px; /* no space above and below */
+}
+
+a.logo {
+  padding: 6px 0; /* space around the logo */
+}
+
+nav ul {
+  align-items: stretch; /* links as tall as the header */
+}
+
+nav ul li {
+  display: flex; /* link fills the whole height */
+}
+
+nav ul a {
+  display: flex; /* center the word */
+  align-items: center; /* center up and down */
+  padding: 0 18px; /* space left and right */
+  transition: background 0.4s, color 0.3s, box-shadow 0.3s, text-decoration-color 0.3s; /* smooth change */
+}
+
+/* hover: lighter brown text and a lighter line right under the word */
+nav ul a:hover {
+  text-decoration: underline; /* line under the word */
+  text-decoration-color: #b8a98a; /* lighter brown line */
+  text-decoration-thickness: 2px; /* line thickness */
+  text-underline-offset: 8px; /* gap under the word */
+  color: #837253; /* lighter brown text */
+}
+
+/* link of the part you are on (the script adds "active" as you scroll):
+   brown color fading from the bottom to the top, and a bold brown line at the bottom of the header */
+nav ul a.active,
+nav ul a:active {
+  text-decoration: none; /* no underline */
+  color: #5e5342; /* brown text */
+  background: linear-gradient(to top, rgba(94, 83, 66, 0.25), rgba(94, 83, 66, 0));
+  box-shadow: inset 0 -4px 0 #5e5342; /* bold brown line at the bottom of the header */
+}
+
+nav ul a.active {
+  font-weight: 700; /* thick text */
+}
+
+/* ===== Log in: circle around it ===== */
+nav ul a[data-open-login] {
+  align-self: center; /* only as tall as the word, not the whole header */
+  margin-left: 8px; /* space from the other links */
+  padding: 8px 22px; /* space inside the circle */
+  color: #5e5342; /* brown text */
+  border: 2px solid #5e5342; /* brown circle line */
+  border-radius: 999px; /* fully round */
+  box-shadow: none; /* no line at the bottom of the header */
+}
+
+nav ul a[data-open-login]:hover,
+nav ul a[data-open-login]:active {
+  text-decoration: none; /* no line under the word, it has the circle */
+  color: #ffe6bc; /* light text */
+  background: #5e5342; /* fill with brown */
+  box-shadow: none; /* no line at the bottom of the header */
+}
+
+/* ===== profile circle (after logging in) ===== */
+nav ul li.user-menu {
+  align-items: center; /* center up and down */
+  padding-left: 12px; /* space from the links */
+}
+
+.avatar-btn {
+  display: flex; /* center the letter */
+  align-items: center; /* center up and down */
+  justify-content: center; /* center left and right */
+  width: 40px; /* circle size */
+  height: 40px; /* circle size */
+  color: #ffe6bc; /* light letter */
+  font-weight: 600; /* thick text */
+  background-color: #5e5342; /* brown */
+  border-radius: 50%; /* makes it a circle */
+}
+
+/* ===== bigger header ===== */
+a.logo {
+  padding: 12px 0; /* more space around the logo */
+  font-size: 27px; /* bigger name */
+}
+
+a.logo img {
+  height: 46px; /* bigger logo */
+}
+
+nav ul a {
+  padding: 0 22px; /* more space between links */
+  font-size: 17px; /* bigger links */
+}
+
+.avatar-btn {
+  width: 44px; /* bigger circle */
+  height: 44px;
+}
+
+/* numbers: all the same height and sitting on the line (not floating up and down).
+   Only numbers change, the letters stay the same. */
+* {
+  font-variant-numeric: lining-nums !important; /* even numbers (1 2 3 4 5) */
+}

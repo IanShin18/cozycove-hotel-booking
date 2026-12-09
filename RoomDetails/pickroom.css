@@ -1,0 +1,641 @@
+/* =====================================================
+   PICK A ROOM - details modal, selected-room button,
+   selected-room modal, toast
+   ===================================================== */
+
+/* ---------- OVERLAY ---------- */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 28, 23, 0.62);
+    backdrop-filter: blur(3px);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    z-index: 1000;
+
+    animation: modalFade 0.2s ease;
+}
+
+/* ---------- MODAL CARD ---------- */
+
+.modal-content {
+    position: relative;
+
+    width: 460px;
+    max-width: 100%;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+
+    font-family: "Raleway", sans-serif;
+    color: #2b251d;
+
+    animation: modalPop 0.25s ease;
+}
+
+.modal-content img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.modal-body {
+    padding: 22px 26px 26px;
+}
+
+.modal-eyebrow {
+    display: inline-block;
+    color: var(--copper, #8a7457);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.modal-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin-top: 8px;
+}
+
+.modal-heading h3 {
+    margin: 0;
+    color: var(--green-deep, #2b251d);
+    font: 300 28px/1.15 "Raleway", sans-serif;
+}
+
+.modal-price {
+    margin: 0;
+    color: var(--copper, #8a7457);
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.modal-desc {
+    margin: 14px 0 0;
+    color: var(--muted, #6b6256);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.modal-section-title {
+    margin: 20px 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.amenity-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.amenity-chip {
+    padding: 6px 12px;
+    border: 1px solid #e4e0d4;
+    border-radius: 999px;
+    background: #f5f3ec;
+    color: #3c4a43;
+    font-size: 12px;
+}
+
+/* ---------- CLOSE BUTTON ---------- */
+
+.close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    color: #2b251d;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.close:hover {
+    background: #fff;
+}
+
+/* ---------- BUTTONS ---------- */
+
+/* green look shared by "Book This Room" and the primary modal buttons */
+#confirmPick,
+.modal-btn.primary {
+    background: var(--green, #5e5342);
+    color: #fff7e8;
+}
+
+#confirmPick:hover,
+.modal-btn.primary:hover {
+    background: var(--green-deep, #2b251d);
+}
+
+#confirmPick {
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.16s ease;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.modal-btn {
+    flex: 1;
+    padding: 13px 16px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.16s ease;
+}
+
+.modal-btn.ghost {
+    border-color: var(--line, #e4cda7);
+    background: #fff;
+    color: #2b251d;
+}
+
+.modal-btn.ghost:hover {
+    background: #ffe6bc;
+}
+
+/* red outline look shared by Cancel All and the per-room Cancel button */
+.modal-btn.danger,
+.booking-remove {
+    border-color: #e3b9ae;
+    background: #fff;
+    color: #9b3b2a;
+}
+
+.modal-btn.danger:hover,
+.booking-remove:hover {
+    background: #fbefec;
+}
+
+.modal-btn.danger-solid {
+    background: #b3402c;
+    color: #fff;
+}
+
+.modal-btn.danger-solid:hover {
+    background: #96321f;
+}
+
+/* ---------- CANCEL CONFIRMATION ---------- */
+
+.confirm-box {
+    margin-top: 24px;
+    padding: 16px;
+
+    border: 1px solid #efd3cb;
+    border-radius: 10px;
+    background: #fbf1ee;
+}
+
+.confirm-box p {
+    margin: 0;
+    color: #7d2f20;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.confirm-box .modal-actions {
+    margin-top: 14px;
+}
+
+/* ---------- EMPTY STATE (no room selected) ---------- */
+
+.selected-empty {
+    padding: 48px 28px 30px;
+    text-align: center;
+}
+
+.selected-empty .empty-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+
+    border-radius: 50%;
+    background: #ffe6bc;
+    color: var(--green, #5e5342);
+}
+
+.selected-empty h3 {
+    margin: 0;
+    color: var(--green-deep, #2b251d);
+    font: 300 24px/1.2 "Raleway", sans-serif;
+}
+
+.selected-empty p {
+    margin: 10px 0 22px;
+    color: var(--muted, #6b6256);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ---------- BOOKING LIST (selected rooms) ---------- */
+
+.bookings-body {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 40px);
+    padding-top: 34px;
+}
+
+.booking-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px -6px 0 0;
+    padding: 0 6px 0 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.booking-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px;
+    border: 1px solid #e9e5d9;
+    border-radius: 12px;
+    background: #fff7e8;
+}
+
+.modal-content .booking-thumb {
+    flex: none;
+    width: 88px;
+    height: 66px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.booking-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.booking-info strong {
+    color: var(--green-deep, #2b251d);
+    font: 600 18px/1.2 "Raleway", sans-serif;
+}
+
+.booking-info span {
+    color: var(--copper, #8a7457);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.booking-info small {
+    color: var(--muted, #6b6256);
+    font-size: 12px;
+}
+
+.booking-remove {
+    flex: none;
+    padding: 8px 14px;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 8px;
+    font: 700 12px "Raleway", sans-serif;
+    cursor: pointer;
+    transition: background 0.16s ease;
+}
+
+.booking-confirm {
+    flex: 1;
+    min-width: 0;
+}
+
+.booking-confirm p {
+    margin: 0 0 8px;
+    color: #7d2f20;
+    font-size: 13px;
+}
+
+.booking-confirm .modal-actions {
+    margin: 0;
+}
+
+.modal-btn.small {
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+.booking-total {
+    display: flex;
+    flex: none;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e4cda7;
+    font-size: 14px;
+}
+
+.booking-total strong {
+    color: var(--green-deep, #2b251d);
+    font-size: 20px;
+}
+
+.bookings-body > .modal-actions,
+.bookings-body > .confirm-box {
+    flex: none;
+}
+
+@media (max-width: 420px) {
+
+    .booking-item {
+        gap: 10px;
+        padding: 8px;
+    }
+
+    .modal-content .booking-thumb {
+        width: 64px;
+        height: 52px;
+    }
+
+    .booking-info strong {
+        font-size: 16px;
+    }
+
+    .booking-remove {
+        padding: 7px 10px;
+    }
+
+}
+
+/* ---------- CONTINUE TO BOOKING LINKS ---------- */
+
+.booking-continue {
+    display: block;
+    flex: none;
+    margin-top: 16px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.actions .button.continue-link {
+    display: inline-flex;
+    align-items: center;
+    background: var(--green, #5e5342);
+    color: #fff7e8;
+    text-decoration: none;
+}
+
+.actions .button.continue-link:hover {
+    background: var(--green-deep, #2b251d);
+}
+
+/* ---------- ROOM CARDS ARE TAPPABLE ---------- */
+
+.room-card.room {
+    cursor: pointer;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.room-card.room:hover {
+    box-shadow: 0 10px 28px rgba(43, 37, 29, 0.14);
+    transform: translateY(-2px);
+}
+
+.room-card.room:focus-visible {
+    outline: 2px solid var(--green, #5e5342);
+    outline-offset: 2px;
+}
+
+/* ---------- SELECTED ROOM BUTTON (shop-style, in the top bar) ---------- */
+
+.masthead-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.selected-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    min-height: 38px;
+    border-color: rgba(255, 255, 255, 0.55);
+    background: transparent;
+    color: #fff7e8;
+}
+
+.selected-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.selected-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+
+    display: grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+
+    border: 2px solid #2b251d;
+    border-radius: 999px;
+    background: var(--copper, #8a7457);
+    color: #fff;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.selected-badge[hidden] {
+    display: none;
+}
+
+/* small screens: icon only, and the nav link makes room for it */
+@media (max-width: 560px) {
+
+    .masthead-actions {
+        gap: 12px;
+    }
+
+    .selected-btn {
+        padding: 0 12px;
+    }
+
+    .selected-btn > span:not(.selected-badge) {
+        display: none;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .masthead-actions .nav-link {
+        display: none;
+    }
+
+}
+
+/* ---------- TOAST ---------- */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 1100;
+
+    max-width: calc(100% - 40px);
+    padding: 12px 22px;
+
+    border-radius: 999px;
+    background: #2b251d;
+    color: #fff7e8;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+    font: 13px "Raleway", sans-serif;
+    text-align: center;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 16px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ---------- SELECTED ROOM BOX (pickroom.html only) ---------- */
+
+#selectedContainer {
+    background: white;
+
+    max-width: 500px;
+    margin: 30px auto;
+
+    padding: 25px;
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes modalFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal,
+    .modal-content {
+        animation: none;
+    }
+}
+/* more details inside the pop-up */
+#detailImage {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 18px;
+  margin: 16px 0;
+}
+
+.detail-grid div {
+  padding-top: 8px;
+  border-top: 2px solid #8e806a; /* line on top */
+}
+
+.detail-grid dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6256;
+}
+
+.detail-grid dd {
+  margin: 3px 0 0;
+  font-weight: 600;
+}
+
+.detail-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: #6b6256;
+}
+
+/* Book room button: beside the room number, top right of the details */
+.modal-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-meta #confirmPick {
+  width: auto;
+  margin: 0;
+  padding: 9px 24px;
+  font-size: 14px;
+}

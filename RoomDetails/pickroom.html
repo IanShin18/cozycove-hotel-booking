@@ -1,0 +1,22 @@
+<!-- Room pop-up (the same markup is used in Rooms/index.html) -->
+<div id="detailsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="detailName">
+  <div class="modal-content">
+    <button id="closeDetails" class="close" type="button" aria-label="Close">&times;</button>
+    <img id="detailImage" src="" alt="Room image" />
+    <div class="modal-body">
+      <div class="modal-meta">
+          <span class="modal-eyebrow" id="detailType"></span>
+          <button id="confirmPick" type="button">Book room</button>
+        </div>
+      <div class="modal-heading">
+        <h3 id="detailName"></h3>
+        <p id="detailPrice" class="modal-price"></p>
+      </div>
+      <p id="detailDescription" class="modal-desc"></p>
+      <dl class="detail-grid" id="detailFacts"></dl>
+      <div class="modal-section-title">Amenities</div>
+      <div id="detailAmenities" class="amenity-list"></div>
+      <p class="detail-note">Free cancellation up to 48 hours before check-in. Pay when you arrive.</p>
+    </div>
+  </div>
+</div>

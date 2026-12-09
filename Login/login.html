@@ -1,0 +1,133 @@
+<!-- LOGIN / REGISTER MODAL -->
+<div class="auth-modal" id="authModal" aria-hidden="true">
+  <div class="auth-backdrop" data-close></div>
+
+  <div
+    class="auth-card"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="loginTitle"
+  >
+    <button class="auth-close" type="button" aria-label="Close" data-close>
+      &times;
+    </button>
+
+    <!-- LOGIN VIEW -->
+    <section class="auth-view" id="loginView">
+      <h2 id="loginTitle">Welcome Back</h2>
+      <p class="auth-sub">Log in to continue to CozyCove.</p>
+
+      <form id="loginForm" novalidate>
+        <label class="auth-field">
+          <span>Username</span>
+          <input
+            type="text"
+            id="loginUser"
+            placeholder="Enter your username"
+            autocomplete="username"
+          />
+        </label>
+
+        <label class="auth-field">
+          <span>Password</span>
+          <div class="auth-pass">
+            <input
+              type="password"
+              id="loginPass"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="pass-toggle"
+              data-toggle="loginPass"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+          </div>
+        </label>
+
+        <p class="auth-msg" id="loginMsg" role="alert"></p>
+        <button type="submit" class="btn auth-submit">Log In</button>
+      </form>
+
+      <p class="auth-switch">
+        Don't have an account?
+        <button type="button" class="link-btn" data-switch="register">
+          Register here</button
+        >.
+      </p>
+    </section>
+
+    <!-- REGISTER VIEW -->
+    <section class="auth-view" id="registerView" hidden>
+      <h2 id="registerTitle">Create an Account</h2>
+      <p class="auth-sub">Set up a demo account to explore our rooms.</p>
+
+      <form id="registerForm" novalidate>
+        <label class="auth-field">
+          <span>Username</span>
+          <input
+            type="text"
+            id="regUser"
+            placeholder="Choose a username"
+            autocomplete="username"
+          />
+        </label>
+
+        <label class="auth-field">
+          <span>Password</span>
+          <div class="auth-pass">
+            <input
+              type="password"
+              id="regPass"
+              placeholder="Choose a password"
+              autocomplete="new-password"
+            />
+            <button
+              type="button"
+              class="pass-toggle"
+              data-toggle="regPass"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+          </div>
+        </label>
+
+        <label class="auth-field">
+          <span>Confirm Password</span>
+          <div class="auth-pass">
+            <input
+              type="password"
+              id="regConfirm"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+            />
+            <button
+              type="button"
+              class="pass-toggle"
+              data-toggle="regConfirm"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+          </div>
+        </label>
+
+        <p class="auth-msg" id="registerMsg" role="alert"></p>
+        <button type="submit" class="btn auth-submit">Register</button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        <button type="button" class="link-btn" data-switch="login">
+          Log in here</button
+        >.
+      </p>
+    </section>
+  </div>
+</div>
+
+<script src="login.js"></script>

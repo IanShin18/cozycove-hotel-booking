@@ -1,0 +1,324 @@
+/* ============ LOGIN / REGISTER MODAL ============ */
+
+/* the whole overlay (hidden by default) */
+.auth-modal {
+  position: fixed; /* covers the screen */
+  inset: 0;
+  z-index: 100; /* above the sticky nav (10) */
+  display: flex;
+  align-items: center; /* center up and down */
+  justify-content: center; /* center left and right */
+  padding: 16px;
+  opacity: 0; /* invisible */
+  visibility: hidden; /* not clickable */
+  transition: opacity 0.4s, visibility 0.4s; /* smooth open and close */
+}
+
+.auth-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* dark blurred background */
+.auth-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(43, 37, 29, 0.55); /* see-through dark brown */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* the white card */
+.auth-card {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
+  max-height: 92vh;
+  overflow-y: auto; /* scroll on short screens */
+  padding: 36px 32px 28px;
+  background-color: #fff7e8; /* same cream as the page */
+  border: 1px solid #e4cda7; /* sand border */
+  border-radius: 14px; /* same as room cards */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transform: translateY(20px) scale(0.97); /* starts lower and smaller */
+  transition: transform 0.4s;
+}
+
+.auth-modal.is-open .auth-card {
+  transform: translateY(0) scale(1);
+}
+
+/* X button, upper right */
+.auth-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 28px;
+  line-height: 1;
+  color: #5e5342;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.5s;
+}
+
+.auth-close:hover {
+  background-color: #e4cda7;
+}
+
+/* stop the page from scrolling behind the modal */
+body.auth-open {
+  overflow: hidden;
+}
+
+/* titles and text */
+.auth-view h2 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+.auth-sub {
+  margin: 0 0 22px;
+  font-size: 15px;
+  color: #5e5342; /* dark taupe */
+}
+
+/* each input group */
+.auth-field {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.auth-field > span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auth-field input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #2b251d;
+  background-color: #ffffff;
+  border: 1px solid #e4cda7;
+  border-radius: 8px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.auth-field input::placeholder {
+  color: #8e806a;
+}
+
+.auth-field input:focus {
+  outline: none;
+  border-color: #5e5342;
+  box-shadow: 0 0 0 3px rgba(176, 122, 18, 0.2); /* soft gold glow */
+}
+
+/* password box with show/hide button inside */
+.auth-pass {
+  position: relative;
+}
+
+.auth-pass input {
+  padding-right: 64px; /* room for the button */
+}
+
+.pass-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5e5342;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.pass-toggle:hover {
+  text-decoration: underline;
+}
+
+/* error / success message line */
+.auth-msg {
+  min-height: 20px; /* no jumping when it appears */
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #a3392b; /* error red */
+}
+
+.auth-msg.success {
+  color: #3d6b3a; /* success green */
+}
+
+/* full width main button (re-uses .btn) */
+.auth-submit {
+  width: 100%;
+  margin: 4px 0 0;
+  font-family: inherit;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+/* "Don't have an account?" line */
+.auth-switch {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.link-btn {
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: bold;
+  color: #b07a12; /* gold */
+  background: none;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: #5e5342;
+}
+
+/* keyboard focus */
+.auth-close:focus-visible,
+.pass-toggle:focus-visible,
+.link-btn:focus-visible,
+.auth-submit:focus-visible {
+  outline: 2px solid #b07a12;
+  outline-offset: 2px;
+}
+
+/* the little fade when switching login <-> register */
+.auth-view:not([hidden]) {
+  animation: fadeUp 0.4s ease; /* re-uses your existing keyframes */
+}
+
+/* phone */
+@media (max-width: 600px) {
+  .auth-card {
+    padding: 32px 20px 22px;
+  }
+  .auth-view h2 {
+    font-size: 24px;
+  }
+}
+
+/* respect "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  .auth-modal,
+  .auth-card,
+  .auth-view {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* greeting on the View Rooms page (used in step 4) */
+.welcome {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 300;
+  color: #5e5342;
+}
+/* make the hidden attribute always win */
+.user-menu[hidden],
+.user-dropdown[hidden] {
+  display: none;
+}
+
+/* ============ USER AVATAR MENU ============ */
+.user-menu {
+  position: relative; /* dropdown positions from here */
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+}
+
+/* the circle (re-uses .avatar for the shape and colors) */
+.avatar-btn {
+  padding: 0;
+  font-family: inherit;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  transition: box-shadow 0.3s;
+}
+
+.avatar-btn:hover,
+.avatar-btn[aria-expanded="true"] {
+  box-shadow: 0 0 0 3px rgba(176, 122, 18, 0.3); /* soft gold ring */
+}
+
+.avatar-btn:focus-visible,
+.logout-btn:focus-visible {
+  outline: 2px solid #b07a12;
+  outline-offset: 2px;
+}
+
+/* the small box under the circle */
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 180px;
+  box-sizing: border-box;
+  padding: 14px;
+  background-color: #fff7e8;
+  border: 1px solid #e4cda7;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  animation: fadeUp 0.25s ease; /* your existing keyframes */
+}
+
+.user-name {
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #e4cda7;
+  word-break: break-word;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffe6bc;
+  background-color: #5e5342;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.5s;
+}
+
+.logout-btn:hover {
+  background-color: #2b251d;
+}
+
+/* numbers: all the same height and sitting on the line (not floating up and down).
+   Only numbers change, the letters stay the same. */
+* {
+  font-variant-numeric: lining-nums !important; /* even numbers (1 2 3 4 5) */
+}
