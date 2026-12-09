@@ -62,15 +62,6 @@ No installation needed.
 
 Group project for our Information Technology course at Cebu Technological University.
 
-| Member | Part |
-|---|---|
-| Dane Ian Alvarez | Landing page |
-| _Add name_ | _Add part_ |
-| _Add name_ | _Add part_ |
-| _Add name_ | _Add part_ |
-| _Add name_ | _Add part_ |
-| _Add name_ | _Add part_ |
-
 ## License
 
 For educational purposes only.
