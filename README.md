@@ -57,6 +57,7 @@ No installation needed.
 
 - Login and booking data are saved in the browser (`localStorage` / `sessionStorage`), so they stay only on the device you used. This is a demo, not a real booking system.
 - Do not enter real passwords or personal information.
+- Images also from google. Not claiming it.
 
 ## Team
 
